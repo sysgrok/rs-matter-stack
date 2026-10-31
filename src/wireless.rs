@@ -226,7 +226,7 @@ where
     async fn connect(&self, creds: &WirelessCreds<'_>) -> Result<(), NetCtlError> {
         match self {
             // Matches the former `NoopWirelessNetCtl::connect`.
-            Self::Commissioning(net_type) => Ok(creds.check_match(*net_type)?),
+            Self::Commissioning(net_type) => Ok(net_type.check_creds(creds)?),
             Self::Operational(q) => q.connect(creds).await,
         }
     }
@@ -604,7 +604,7 @@ where
     /// `handler` is the same data model handler that is passed to `run`: the
     /// Interaction Model broadcasts a `FactoryReset` lifecycle op to it, so
     /// cluster handlers owning persisted state of their own can drop it too.
-    pub async fn reset<C, H, S>(&mut self, crypto: C, handler: H, store: S) -> Result<(), Error>
+    pub async fn reset<C, H, S>(&self, crypto: C, handler: H, store: S) -> Result<(), Error>
     where
         C: Crypto,
         H: DataModel,
@@ -617,7 +617,7 @@ where
         // The stack's Network Commissioning handler is not part of `handler`,
         // so the `FactoryReset` broadcast below does not reach its networks
         // store (the commissioned Wifi/Thread credentials): reset it here.
-        remove_networks(self.network.networks.get_mut(), NETWORKS_KEY, &kv)?;
+        remove_networks(&mut *self.network.networks.lock().await, NETWORKS_KEY, &kv)?;
 
         // Reset the events counter so we don't carry a stale watermark across a
         // factory reset (Matter Core spec R1.5.1, §7.14.1.1).
@@ -634,7 +634,7 @@ where
     /// instance that is then run: a resumed subscription borrows that instance's
     /// IM buffers, and constructing an `InteractionModel` clears the
     /// subscriptions table.
-    pub async fn startup<C, S>(&mut self, crypto: C, store: S) -> Result<(), Error>
+    pub async fn startup<C, S>(&self, crypto: C, store: S) -> Result<(), Error>
     where
         C: Crypto,
         S: KvBlobStore,

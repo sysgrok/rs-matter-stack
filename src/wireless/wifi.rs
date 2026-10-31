@@ -492,6 +492,7 @@ where
         // net-ctl, and re-chained with the operational one once Wifi/Thread
         // is up (`WifiTask::run`).
         let combined = wifi_net_handler(
+            &self.stack.matter,
             &false,
             &(),
             &(),
@@ -570,6 +571,7 @@ where
         // The Network Commissioning handler drives the maintenance `WirelessMgr`
         // with the operational `net_ctl`.
         let combined = wifi_net_handler(
+            &self.stack.matter,
             &false,
             &(),
             &netif,
@@ -659,6 +661,7 @@ where
         // with the operational `net_ctl`; `run_net_coex` only runs the BTP coex
         // transport.
         let combined = wifi_net_handler(
+            &self.stack.matter,
             &true,
             &(),
             &netif,

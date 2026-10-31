@@ -180,7 +180,7 @@ where
     /// `handler` is the same data model handler that is passed to `run`: the
     /// Interaction Model broadcasts a `FactoryReset` lifecycle op to it, so
     /// cluster handlers owning persisted state of their own can drop it too.
-    pub async fn reset<C, H, S>(&mut self, crypto: C, handler: H, store: S) -> Result<(), Error>
+    pub async fn reset<C, H, S>(&self, crypto: C, handler: H, store: S) -> Result<(), Error>
     where
         C: Crypto,
         H: DataModel,
@@ -205,7 +205,7 @@ where
     /// instance that is then run: a resumed subscription borrows that instance's
     /// IM buffers, and constructing an `InteractionModel` clears the
     /// subscriptions table.
-    pub async fn startup<C, S>(&mut self, crypto: C, store: S) -> Result<(), Error>
+    pub async fn startup<C, S>(&self, crypto: C, store: S) -> Result<(), Error>
     where
         C: Crypto,
         S: KvBlobStore,
@@ -381,6 +381,7 @@ where
         // handler, which owns everything else. `&self.handler` doubles as
         // the `Metadata` provider (`(M, H)` form for `InteractionModel::new`).
         let combined = eth_net_handler(
+            &self.stack.matter,
             &false,
             &(),
             &netif,

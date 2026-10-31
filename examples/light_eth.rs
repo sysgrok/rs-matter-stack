@@ -88,7 +88,11 @@ fn main() -> Result<(), Error> {
         // Chain any extra Endpoint 0 clusters of your own the same way.
         .chain(
             |e, _| e == ROOT_ENDPOINT_ID,
-            Async(EthMatterStack::<0, ()>::root_handler(&(), &mut rand)),
+            Async(EthMatterStack::<0, ()>::root_handler(
+                stack.matter(),
+                &(),
+                &mut rand,
+            )),
         )
         .chain(
             |e, c| e == LIGHT_ENDPOINT_ID && c == TestOnOffDeviceLogic::CLUSTER.id,

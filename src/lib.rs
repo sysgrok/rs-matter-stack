@@ -290,10 +290,15 @@ where
     /// result as the `handler` argument of the `run*` methods.
     ///
     /// # Arguments
+    /// - `matter` - the `Matter` instance the clusters serve (see `matter()`)
     /// - `sw_diag` - the `SwDiag` implementation (pass `&()` for the no-op default)
     /// - `rand` - a random number generator
-    pub fn root_handler<'r>(sw_diag: &'r dyn SwDiag, rand: impl Rng) -> RootHandler<'r> {
-        rs_matter::dm::endpoints::root_handler(sw_diag, rand)
+    pub fn root_handler<'r>(
+        matter: &'r Matter<'r>,
+        sw_diag: &'r dyn SwDiag,
+        rand: impl Rng,
+    ) -> RootHandler<'r> {
+        rs_matter::dm::endpoints::root_handler(matter, sw_diag, rand)
     }
 
     /// Create a new `MatterStack` instance.

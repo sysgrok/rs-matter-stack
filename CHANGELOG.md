@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+* (Breaking) Update to the `rs-matter` split into crates: `root_handler` takes the `Matter` instance, and `startup` and `reset` take `&self`, as the handler borrows it
 * Raise MSRV to 1.92, as per `rs-matter`
 * Use `rs-matter`'s `utils::futures`, `utils::timers` and `utils::storage` instead of depending on `embassy-futures`, `embassy-time`, `embassy-sync` and `heapless`
   * (Breaking) `Bump` loses its raw mutex parameter and always uses `MatterRawMutex`
