@@ -1,3 +1,13 @@
+# ⚠️ This repository is archived
+
+A variant of `rs-matter-stack` is now developed directly in the [project-chip/rs-matter](https://github.com/project-chip/rs-matter) monorepo, together with all new `rs-matter` micro-crates. Therefore, this crate name is now owned by the [project-chip/rs-matter](https://github.com/project-chip/rs-matter) project.
+
+The new crate lives under [`rs-matter-stack/`](https://github.com/project-chip/rs-matter/tree/main/rs-matter-stack) there.
+
+**Please open issues and pull requests in [project-chip/rs-matter](https://github.com/project-chip/rs-matter).** This repository is kept read-only for reference; the content below describes the crate as of its last release from here.
+
+---
+
 # ![alt text](https://avatars.githubusercontent.com/u/61027988?s=48&v=4 "rs-matter-stack") Easily configure and run [rs-matter](https://github.com/project-chip/rs-matter)
 
 [![CI](https://github.com/sysgrok/rs-matter-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/sysgrok/rs-matter-stack/actions/workflows/ci.yml)
