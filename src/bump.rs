@@ -165,7 +165,7 @@ impl<const N: usize> Bump<N> {
 
             let offset = inner.offset.get();
 
-            info!(
+            debug!(
                 "BUMP[{}]: {}b (U:{}b/F:{}b)",
                 location,
                 size,
